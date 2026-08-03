@@ -1,0 +1,521 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jinnah Garden Residence — 30 × 60 ft, FECHS Islamabad</title>
+<style>
+/* ===================================================================
+   Jinnah Garden Residence — presentation shell
+   Charcoal glass, brass hairlines, architect's-tool restraint.
+   =================================================================== */
+:root{
+  --bg:#0b0c0e;
+  --panel:rgba(19,20,23,.74);
+  --panel-solid:#141518;
+  --line:rgba(255,255,255,.085);
+  --line-2:rgba(255,255,255,.16);
+  --brass:#c9a24a;
+  --brass-dim:rgba(201,162,74,.16);
+  --txt:#eae7e0;
+  --dim:#9b978d;
+  --dim-2:#6f6c65;
+  --ok:#7bbf7b;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--txt);font-family:var(--font);
+  font-size:13px;overflow:hidden;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+button,input,select{font-family:inherit;color:inherit}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(201,162,74,.45)}
+
+.cap{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim-2);font-weight:600}
+.hair{height:1px;background:var(--line);margin:12px 0;border:0}
+
+/* ---------- glassy panel base ---------- */
+.glass{
+  background:var(--panel);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid var(--line);
+  border-radius:4px;
+  box-shadow:0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* ---------- top bar ---------- */
+#topbar{
+  position:fixed;top:0;left:0;right:0;height:54px;z-index:40;
+  display:flex;align-items:center;gap:14px;padding:0 14px;
+  background:linear-gradient(180deg,rgba(10,11,13,.92) 0%,rgba(10,11,13,.55) 70%,rgba(10,11,13,0) 100%);
+  pointer-events:none;
+}
+#topbar > *{pointer-events:auto}
+#brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+#brand b{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+#brand span{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--dim-2);white-space:nowrap}
+#brand b i{font-style:normal;color:var(--brass)}
+
+.seg{display:flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:rgba(16,17,20,.66);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.seg button{
+  appearance:none;border:0;border-right:1px solid var(--line);background:transparent;
+  color:var(--dim);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  padding:9px 13px;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s;
+}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:rgba(255,255,255,.05);color:var(--txt)}
+.seg button.on{background:var(--brass-dim);color:var(--brass);box-shadow:inset 0 -2px 0 var(--brass)}
+#modewrap{flex:0 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#modewrap::-webkit-scrollbar{display:none}
+#spacer{flex:1 1 auto}
+
+.icons{display:flex;gap:6px}
+.ib{
+  appearance:none;width:32px;height:32px;border-radius:3px;border:1px solid var(--line);
+  background:rgba(16,17,20,.66);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:13px;line-height:1;transition:.18s;padding:0;
+}
+.ib:hover{color:var(--brass);border-color:rgba(201,162,74,.5)}
+.ib.on{color:var(--brass);border-color:var(--brass);background:var(--brass-dim)}
+.ib svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- side panels ---------- */
+.panel{
+  position:fixed;top:64px;z-index:35;width:274px;
+  max-height:calc(100vh - 82px);overflow-y:auto;overflow-x:hidden;
+  padding:14px;
+}
+#left{left:14px}
+#right{right:14px;width:312px;padding:0}
+.panel section{margin-bottom:16px}
+.panel section:last-child{margin-bottom:0}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.btn{
+  appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.035);
+  color:var(--dim);border-radius:3px;padding:7px 6px;font-size:9.5px;letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer;transition:.16s;text-align:center;
+}
+.btn:hover{border-color:rgba(201,162,74,.55);color:var(--brass);background:rgba(201,162,74,.08)}
+.btn.on{border-color:var(--brass);color:var(--brass);background:var(--brass-dim)}
+.btn.mini{padding:5px 0;font-size:9px;letter-spacing:.08em}
+
+/* range */
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;cursor:pointer;margin:2px 0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line-2);border-radius:2px}
+input[type=range]::-moz-range-track{height:2px;background:var(--line-2);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--brass);
+  margin-top:-5.5px;border:2px solid #14151a;box-shadow:0 0 0 1px rgba(201,162,74,.5),0 2px 6px rgba(0,0,0,.6);
+}
+input[type=range]::-moz-range-thumb{
+  width:11px;height:11px;border-radius:50%;background:var(--brass);border:2px solid #14151a;
+}
+.readout{font-family:var(--mono);font-size:11px;color:var(--brass);letter-spacing:.06em}
+
+/* compass */
+#compassbox{display:flex;gap:10px;align-items:center}
+#compass{width:104px;height:104px;flex:0 0 104px;cursor:grab;border-radius:50%;touch-action:none}
+#compass:active{cursor:grabbing}
+#compassinfo{flex:1 1 auto;min-width:0}
+#bearingTxt{font-family:var(--mono);font-size:16px;color:var(--brass);letter-spacing:.02em}
+#bearingSub{font-size:10px;color:var(--dim-2);line-height:1.5;margin-top:3px}
+.rose{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:8px}
+
+/* toggles */
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.tg{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--dim);cursor:pointer;padding:3px 0;user-select:none}
+.tg input{appearance:none;-webkit-appearance:none;width:13px;height:13px;flex:0 0 13px;border:1px solid var(--line-2);
+  border-radius:2px;background:rgba(0,0,0,.3);cursor:pointer;position:relative;margin:0}
+.tg input:checked{background:var(--brass);border-color:var(--brass)}
+.tg input:checked::after{content:"";position:absolute;left:3.5px;top:.5px;width:4px;height:8px;
+  border:solid #14151a;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.tg:hover{color:var(--txt)}
+
+/* ---------- right: schedule ---------- */
+#rhead{padding:13px 14px 11px;border-bottom:1px solid var(--line)}
+#rhead h2{margin:0 0 10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--txt)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.stat{background:rgba(12,13,15,.7);padding:7px 8px}
+.stat u{display:block;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim-2);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{display:block;font-family:var(--mono);font-size:13px;color:var(--brass);font-weight:500;margin-top:2px}
+.stat b small{font-size:9px;color:var(--dim);letter-spacing:.05em}
+#bylaw{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:3px}
+#bylaw li{font-size:10.5px;color:var(--dim);display:flex;gap:7px;align-items:baseline;line-height:1.35}
+#bylaw li i{color:var(--ok);font-style:normal;font-size:11px;flex:0 0 auto}
+#sched{max-height:calc(100vh - 340px);min-height:150px;overflow-y:auto;padding:6px 6px 10px}
+.lvlhead{display:flex;justify-content:space-between;align-items:baseline;padding:11px 8px 6px;position:sticky;top:0;
+  background:linear-gradient(180deg,rgba(19,20,23,.98),rgba(19,20,23,.86));z-index:2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lvlhead u{text-decoration:none;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.lvlhead span{font-family:var(--mono);font-size:9.5px;color:var(--dim-2)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border-radius:3px;cursor:pointer;transition:background .13s}
+.row:hover{background:rgba(201,162,74,.1)}
+.row.sel{background:rgba(201,162,74,.18);box-shadow:inset 2px 0 0 var(--brass)}
+.row em{font-style:normal;font-size:11.5px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .k{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2);border:1px solid var(--line);
+  border-radius:2px;padding:1px 4px;margin-left:6px;flex:0 0 auto}
+.row b{font-family:var(--mono);font-size:10.5px;color:var(--dim);font-weight:400;flex:0 0 auto}
+.row.open em{color:var(--dim)}
+
+/* ---------- floating bits ---------- */
+#tip{
+  position:fixed;z-index:60;pointer-events:none;opacity:0;transition:opacity .12s;
+  padding:6px 9px;border-radius:3px;background:rgba(10,11,13,.92);border:1px solid rgba(201,162,74,.4);
+  font-size:11px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.6);
+}
+#tip b{color:var(--brass);font-weight:500}
+#tip span{color:var(--dim);font-family:var(--mono);font-size:10px;margin-left:7px}
+
+#card{
+  position:fixed;right:14px;bottom:14px;width:312px;z-index:38;padding:13px 14px;
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;
+}
+#card.show{opacity:1;transform:none;pointer-events:auto}
+#card h3{margin:0;font-size:14px;letter-spacing:.04em;font-weight:600}
+#card .meta{font-family:var(--mono);font-size:10px;color:var(--brass);letter-spacing:.05em;margin-top:4px}
+#card p{margin:9px 0 0;font-size:11.5px;line-height:1.55;color:var(--dim)}
+#card .x{position:absolute;top:8px;right:9px;cursor:pointer;color:var(--dim-2);font-size:15px;line-height:1;padding:2px 5px}
+#card .x:hover{color:var(--brass)}
+
+#labels,#dimlabels{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.rlabel{
+  position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
+  font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#fff;
+  background:rgba(10,11,13,.62);border:1px solid rgba(255,255,255,.14);border-radius:2px;
+  padding:3px 7px;text-shadow:0 1px 3px rgba(0,0,0,.9);will-change:transform,opacity;
+}
+.rlabel i{font-style:normal;color:var(--brass);font-family:var(--mono);margin-left:6px;font-size:9px}
+.rlabel.sel{border-color:var(--brass);background:rgba(201,162,74,.28)}
+.dlabel{
+  position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--mono);
+  font-size:10px;color:#e7cf95;background:rgba(10,11,13,.7);padding:2px 6px;border-radius:2px;
+  border:1px solid rgba(201,162,74,.35);letter-spacing:.05em;
+}
+
+#northrose{position:fixed;right:18px;top:70px;z-index:30;width:54px;height:54px;pointer-events:none;opacity:.9}
+#northrose .dial{position:absolute;inset:0;border:1px solid var(--line);border-radius:50%;background:rgba(12,13,15,.5);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#northrose .arr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%}
+#northrose svg{width:34px;height:34px}
+#northrose .lbl{position:absolute;bottom:-13px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.14em;color:var(--dim-2)}
+
+#hud{
+  position:fixed;left:14px;bottom:14px;z-index:30;font-family:var(--mono);font-size:10px;color:var(--dim-2);
+  padding:6px 9px;border-radius:3px;background:rgba(12,13,15,.6);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);letter-spacing:.04em;line-height:1.55;
+}
+#hud b{color:var(--brass);font-weight:500}
+
+#sectionbar{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:36;width:min(420px,86vw);
+  padding:9px 14px 11px;display:none;
+}
+#sectionbar.show{display:block}
+#sectionbar .r{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+
+#walkhud{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:55;display:none;
+  padding:10px 16px;gap:16px;align-items:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+}
+#walkhud.show{display:flex}
+#walkhud kbd{
+  font-family:var(--mono);font-size:10px;background:rgba(255,255,255,.07);border:1px solid var(--line-2);
+  border-radius:2px;padding:2px 5px;color:var(--brass);margin-right:5px;letter-spacing:0;
+}
+#crosshair{position:fixed;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;
+  background:rgba(255,255,255,.55);z-index:54;display:none;pointer-events:none}
+#crosshair.show{display:block}
+
+/* ---------- overlays ---------- */
+#help{
+  position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:24px;
+  background:rgba(6,7,9,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+#help.show{display:flex}
+#help .box{max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:24px 26px}
+#help h2{margin:0 0 3px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+#help .sub{font-size:10.5px;color:var(--dim-2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+#help .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#help dl{margin:0}
+#help dt{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:14px 0 7px}
+#help dt:first-child{margin-top:0}
+#help dd{margin:0 0 5px;display:flex;gap:9px;font-size:11.5px;color:var(--dim);align-items:baseline}
+#help dd kbd{font-family:var(--mono);font-size:10px;background:rgba(255,255,255,.06);border:1px solid var(--line-2);
+  border-radius:2px;padding:1px 6px;color:var(--txt);flex:0 0 auto;min-width:26px;text-align:center}
+#help .close{margin-top:20px;text-align:center}
+
+#loader{
+  position:fixed;inset:0;z-index:100;background:#0b0c0e;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;transition:opacity .75s ease;
+}
+#loader.gone{opacity:0;pointer-events:none}
+#loader .mark{width:44px;height:44px;border:1px solid rgba(201,162,74,.35);position:relative;transform:rotate(45deg)}
+#loader .mark::after{content:"";position:absolute;inset:8px;border:1px solid rgba(201,162,74,.8)}
+#loader h1{margin:0;font-size:15px;letter-spacing:.42em;text-transform:uppercase;font-weight:500;text-indent:.42em}
+#loader p{margin:0;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim-2);text-indent:.28em}
+#loader .bar{width:180px;height:1px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
+#loader .bar i{display:block;height:100%;width:40%;background:var(--brass);animation:sweep 1.25s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+
+#err{
+  position:fixed;inset:0;z-index:120;display:none;padding:40px;overflow:auto;background:#0b0c0e;
+}
+#err.show{display:block}
+#err h2{color:#e06c5a;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px}
+#err pre{font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--dim);white-space:pre-wrap;
+  background:#101114;border:1px solid var(--line);border-left:2px solid #e06c5a;padding:16px;border-radius:3px}
+
+#mobtabs{display:none;gap:6px}
+
+/* ---------- responsive: panels collapse to a bottom sheet ---------- */
+@media (max-width:980px){
+  #brand span{display:none}
+  #mobtabs{display:flex}
+  .panel{
+    top:auto;left:0;right:0;bottom:0;width:auto;max-height:58vh;border-radius:10px 10px 0 0;
+    transform:translateY(102%);transition:transform .32s cubic-bezier(.4,0,.2,1);border-bottom:0;
+    box-shadow:0 -18px 50px rgba(0,0,0,.7);
+  }
+  #right{padding:0}
+  .panel.open{transform:none}
+  .panel::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:34px;height:3px;
+    border-radius:2px;background:rgba(255,255,255,.18)}
+  #left{padding-top:20px}
+  #rhead{padding-top:20px}
+  #sched{max-height:34vh}
+  #card{left:14px;right:14px;width:auto;bottom:auto;top:64px}
+  #hud{display:none}
+  #northrose{top:62px;right:12px;width:44px;height:44px}
+  #help .cols{grid-template-columns:1fr}
+  #sectionbar{bottom:auto;top:64px;left:14px;right:14px;width:auto;transform:none}
+}
+@media (max-width:560px){
+  #topbar{gap:8px;padding:0 10px}
+  .seg button{padding:8px 9px;font-size:9px;letter-spacing:.09em}
+}
+</style>
+
+<canvas id="view"></canvas>
+
+<div id="labels"></div>
+<div id="dimlabels"></div>
+
+<header id="topbar">
+  <div id="brand">
+    <b>Jinnah <i>Garden</i> Residence</b>
+    <span>30 × 60 ft · 6.6 Marla · FECHS Islamabad</span>
+  </div>
+
+  <div id="modewrap">
+    <div class="seg" id="modes">
+      <button data-mode="exterior" class="on">Exterior</button>
+      <button data-mode="ground">Ground</button>
+      <button data-mode="first">First</button>
+      <button data-mode="roof">Roof &amp; Mumty</button>
+      <button data-mode="xray">X-Ray</button>
+      <button data-mode="exploded">Exploded</button>
+      <button data-mode="section">Section</button>
+    </div>
+  </div>
+
+  <div id="spacer"></div>
+
+  <div class="icons" id="mobtabs">
+    <button class="ib" id="tabL" title="Controls">☰</button>
+    <button class="ib" id="tabR" title="Room schedule">▤</button>
+  </div>
+
+  <div class="icons">
+    <button class="ib" id="btnWalk" title="Walkthrough (W)">
+      <svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M11 21l1.5-6-3-2.5V9l4-2 3 3 3 1"/><path d="M9.5 12.5L7 16l-2 5"/></svg>
+    </button>
+    <button class="ib" id="btnShot" title="Screenshot">
+      <svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    </button>
+    <button class="ib" id="btnFull" title="Fullscreen (F)">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+    <button class="ib" id="btnHelp" title="Help (?)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.7.3-.7 1-.7 1.6"/><path d="M12 17h.01"/></svg>
+    </button>
+  </div>
+</header>
+
+<aside id="left" class="panel glass">
+
+  <section>
+    <div class="shead"><span class="cap">Time of Day</span><span class="readout" id="timeTxt">12:30</span></div>
+    <input type="range" id="time" min="5" max="21" step="0.05" value="12.5">
+    <div class="cap" id="sunTxt" style="margin-top:5px">Altitude 42° · Azimuth 190° S</div>
+  </section>
+
+  <hr class="hair">
+
+  <section>
+    <div class="shead">
+      <span class="cap">Orientation</span>
+      <span class="readout" id="bearingTxt">135°</span>
+    </div>
+    <div id="compassbox" title="Drag the dial to rotate true north relative to the plot. Set it to match the real bearing of the street your plot faces, and every shadow in the model becomes accurate for that site.">
+      <canvas id="compass" width="208" height="208"></canvas>
+      <div id="compassinfo">
+        <div class="cap">Street edge faces</div>
+        <div id="bearingSub">South-East<br>Drag dial to match site</div>
+      </div>
+    </div>
+    <div class="rose">
+      <button class="btn mini" data-bear="0">N</button>
+      <button class="btn mini" data-bear="45">NE</button>
+      <button class="btn mini" data-bear="90">E</button>
+      <button class="btn mini" data-bear="135">SE</button>
+      <button class="btn mini" data-bear="180">S</button>
+      <button class="btn mini" data-bear="225">SW</button>
+      <button class="btn mini" data-bear="270">W</button>
+      <button class="btn mini" data-bear="315">NW</button>
+    </div>
+  </section>
+
+  <hr class="hair">
+
+  <section>
+    <div class="shead"><span class="cap">Camera</span></div>
+    <div class="btnrow" id="cams">
+      <button class="btn" data-cam="hero">Hero</button>
+      <button class="btn" data-cam="front">Front Elev.</button>
+      <button class="btn" data-cam="aerial">Aerial</button>
+      <button class="btn" data-cam="rear">Rear</button>
+      <button class="btn" data-cam="porch">Porch</button>
+      <button class="btn" data-cam="roof">Roof Terrace</button>
+    </div>
+  </section>
+
+  <hr class="hair">
+
+  <section>
+    <div class="shead"><span class="cap">Display</span></div>
+    <div class="toggles" id="toggles">
+      <label class="tg"><input type="checkbox" data-tg="roof" checked>Roof</label>
+      <label class="tg"><input type="checkbox" data-tg="furniture" checked>Furniture</label>
+      <label class="tg"><input type="checkbox" data-tg="landscape" checked>Landscape</label>
+      <label class="tg"><input type="checkbox" data-tg="boundary" checked>Boundary Wall</label>
+      <label class="tg"><input type="checkbox" data-tg="neighbours" checked>Neighbours</label>
+      <label class="tg"><input type="checkbox" data-tg="labels" checked>Room Labels</label>
+      <label class="tg"><input type="checkbox" data-tg="dims">Dimensions</label>
+      <label class="tg"><input type="checkbox" data-tg="shadows" checked>Shadows</label>
+      <label class="tg"><input type="checkbox" data-tg="sky" checked>Sky</label>
+      <label class="tg"><input type="checkbox" data-tg="autorotate">Auto-Rotate</label>
+    </div>
+  </section>
+
+</aside>
+
+<aside id="right" class="panel glass">
+  <div id="rhead">
+    <h2>Area Statement</h2>
+    <div class="stats" id="stats"></div>
+    <ul id="bylaw"></ul>
+  </div>
+  <div id="sched"></div>
+</aside>
+
+<div id="card" class="glass">
+  <div class="x" id="cardX">×</div>
+  <h3 id="cardName">—</h3>
+  <div class="meta" id="cardMeta"></div>
+  <p id="cardNote"></p>
+</div>
+
+<div id="sectionbar" class="glass">
+  <div class="r"><span class="cap">Section Cut · Z axis</span><span class="readout" id="zcutTxt">30.0 ft</span></div>
+  <input type="range" id="zcut" min="6" max="54" step="0.25" value="30">
+</div>
+
+<div id="northrose">
+  <div class="dial"></div>
+  <div class="arr" id="northArr">
+    <svg viewBox="0 0 40 40">
+      <path d="M20 5 L26 26 L20 21 L14 26 Z" fill="#c9a24a" stroke="none"/>
+      <path d="M20 21 L26 26 L20 35 L14 26 Z" fill="rgba(255,255,255,.22)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="lbl">N</div>
+</div>
+
+<div id="hud">FPS <b id="fps">—</b> · MESH <b id="meshes">—</b> · TRI <b id="tris">—</b></div>
+
+<div id="tip"></div>
+<div id="crosshair"></div>
+
+<div id="walkhud" class="glass">
+  <span><kbd>WASD</kbd>Move</span>
+  <span><kbd>Shift</kbd>Sprint</span>
+  <span><kbd>Space</kbd>Up level</span>
+  <span><kbd>Ctrl</kbd>Down level</span>
+  <span><kbd>Esc</kbd>Exit</span>
+</div>
+
+<div id="help">
+  <div class="box glass">
+    <h2>Jinnah Garden Residence</h2>
+    <div class="sub">30 × 60 ft · Ground + First + Mumty · Explorer controls</div>
+    <div class="cols">
+      <dl>
+        <dt>View Modes</dt>
+        <dd><kbd>1</kbd>Exterior</dd>
+        <dd><kbd>2</kbd>Ground floor cutaway</dd>
+        <dd><kbd>3</kbd>First floor cutaway</dd>
+        <dd><kbd>4</kbd>Roof &amp; mumty</dd>
+        <dd><kbd>5</kbd>X-ray</dd>
+        <dd><kbd>6</kbd>Exploded axonometric</dd>
+        <dd><kbd>7</kbd>Section cut</dd>
+        <dt>Navigation</dt>
+        <dd><kbd>Drag</kbd>Orbit</dd>
+        <dd><kbd>R-Drag</kbd>Pan</dd>
+        <dd><kbd>Wheel</kbd>Zoom</dd>
+        <dd><kbd>W</kbd>Walkthrough (pointer lock)</dd>
+      </dl>
+      <dl>
+        <dt>Toggles</dt>
+        <dd><kbd>L</kbd>Room labels</dd>
+        <dd><kbd>D</kbd>Dimension overlay</dd>
+        <dd><kbd>R</kbd>Auto-rotate</dd>
+        <dd><kbd>F</kbd>Fullscreen</dd>
+        <dd><kbd>P</kbd>Screenshot PNG</dd>
+        <dd><kbd>?</kbd>This help</dd>
+        <dt>Reading the Model</dt>
+        <dd>Hover any floor plate for its name and area; click to select, fly to it and read the design note.</dd>
+        <dd>The compass dial rotates true north against the plot, so shadows can be matched to the real site.</dd>
+      </dl>
+    </div>
+    <div class="close"><button class="btn" id="helpClose" style="padding:8px 26px">Begin</button></div>
+  </div>
+</div>
+
+<div id="loader">
+  <div class="mark"></div>
+  <h1>Jinnah Garden Residence</h1>
+  <p>Jinnah Garden · FECHS · Islamabad</p>
+  <div class="bar"><i></i></div>
+</div>
+
+<div id="err"><h2>The model failed to start</h2><pre id="errTxt"></pre></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/RoomEnvironment.js"></script>
+<script src="src/textures.js"></script>
+<script src="src/plan.js"></script>
+<script src="src/builders.js"></script>
+<script src="src/furniture.js"></script>
+<script src="src/site.js"></script>
+<script src="src/house.js"></script>
+<script src="src/app.js"></script>
